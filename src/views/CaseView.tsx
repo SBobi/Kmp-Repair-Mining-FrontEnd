@@ -1,0 +1,172 @@
+import { useState } from "react";
+import { DiffView } from "../components/DiffView";
+import { ProbeMatrix } from "../components/ProbeMatrix";
+import { cases, filterCases, filtersFromParams, isLargeFix, sortByRecency } from "../data";
+import { navigate, type Route } from "../routes";
+import type { FileDiff } from "../types";
+
+function FixFile({ file }: { file: FileDiff }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="fix-file">
+      <button type="button" className="fix-file-header" onClick={() => setOpen((v) => !v)}>
+        <span className="path">{file.path}</span>
+        <span className="counts">
+          +{file.additions} / −{file.deletions}
+        </span>
+      </button>
+      {open && <DiffView patch={file.patch} />}
+    </div>
+  );
+}
+
+export function CaseView({ route }: { route: Extract<Route, { name: "case" }> }) {
+  const [fixOpen, setFixOpen] = useState(false);
+  const selected = cases.find(
+    (c) => c.repo.owner === route.owner && c.repo.name === route.repoName && c.pull_request.number === route.pr,
+  );
+
+  const filters = filtersFromParams(route.params);
+  const scoped = sortByRecency(filterCases(cases, filters));
+  const list = scoped.length > 0 ? scoped : cases;
+
+  if (!selected) {
+    return (
+      <section style={{ padding: "56px 0" }}>
+        <p className="empty-state">
+          Unknown case {route.owner}/{route.repoName}#{route.pr}.{" "}
+          <a href="#/">Back to the index</a>.
+        </p>
+      </section>
+    );
+  }
+
+  const idx = list.findIndex((c) => c.id === selected.id);
+  const step = (dir: 1 | -1) => {
+    if (idx === -1) return;
+    const next = list[(idx + dir + list.length) % list.length];
+    navigate(`/case/${next.repo.owner}/${next.repo.name}/${next.pull_request.number}`, route.params);
+    setFixOpen(false);
+  };
+
+  const humanFix = selected.human_fix;
+  const bigFix = humanFix ? isLargeFix(humanFix.files.length) : false;
+  const change = selected.dependency_change!;
+  const dependencyFile = selected.dependency_diff?.files.find((f) => (f.path.split("/").pop() ?? f.path) === change.label);
+
+  return (
+    <section style={{ padding: "56px 0" }}>
+      <div className="case-header">
+        <div>
+          <h2>
+            {selected.repo.owner}/{selected.repo.name} #{selected.pull_request.number}
+          </h2>
+          <p className="subline">
+            base commit {selected.pull_request.base_commit_date?.slice(0, 10) ?? "unknown"} ·{" "}
+            <a href={selected.pull_request.url} target="_blank" rel="noreferrer">
+              view PR on GitHub ↗
+            </a>{" "}
+            ·{" "}
+            {/* The diffs below are this project's code, not ours. Naming the licence it
+                carried at the mined commit is the attribution that entitles us to show it. */}
+            <a href={selected.license.url} target="_blank" rel="noreferrer" title={`Licence text at ${selected.license.resolved_at.slice(0, 7)}`}>
+              {selected.license.spdx} ↗
+            </a>
+          </p>
+          <p className="shas" title="click to copy the full SHA" onClick={() => navigator.clipboard?.writeText(selected.pull_request.base_sha)}>
+            {selected.pull_request.base_sha.slice(0, 7)} →{" "}
+            <span onClick={(e) => { e.stopPropagation(); navigator.clipboard?.writeText(selected.pull_request.head_sha); }}>
+              {selected.pull_request.head_sha.slice(0, 7)}
+            </span>
+          </p>
+        </div>
+        <span className="badge" style={{ background: "#f4f2ec", color: "#1d3b62" }}>
+          {selected.bot_pr?.author_login ?? selected.dependency_update.kind}
+        </span>
+      </div>
+
+      {selected.bot_pr?.title && (
+        <p style={{ margin: "-16px 0 32px", color: "var(--muted)", font: "500 16px var(--sans)" }}>“{selected.bot_pr.title}”</p>
+      )}
+
+      <div className="case-grid">
+        <div>
+          <div style={{ marginBottom: 32 }}>
+            <h3>What was updated</h3>
+            <p style={{ font: "600 16px var(--sans)", margin: "0 0 6px" }}>
+              {change.label} {change.from && `${change.from} → `}
+              {change.to}
+            </p>
+            {dependencyFile && <DiffView patch={dependencyFile.patch} />}
+          </div>
+
+          <div>
+            <h3>Requirements</h3>
+            <div className="requirement-chips">
+              <span className="chip" style={{ cursor: "default" }}>
+                JDK {selected.requirements.jdk_version ?? "not declared"}
+              </span>
+              <span className="chip" style={{ cursor: "default" }}>
+                Gradle {selected.requirements.gradle_wrapper ?? "not declared"}
+              </span>
+              <span className="chip" style={{ cursor: "default" }}>
+                Kotlin {selected.requirements.kotlin ?? "not declared"}
+              </span>
+              <span className="chip" style={{ cursor: "default" }}>
+                AGP {selected.requirements.android_gradle_plugin ?? "not declared"}
+              </span>
+              {selected.requirements.uses_cocoapods && <span className="chip" style={{ cursor: "default" }}>CocoaPods</span>}
+              {selected.requirements.has_git_submodules && <span className="chip" style={{ cursor: "default" }}>Git submodules</span>}
+            </div>
+          </div>
+        </div>
+
+        <ProbeMatrix probes={selected.probes} />
+      </div>
+
+      {humanFix && (
+        <div>
+          <h3>Human fix</h3>
+          <button type="button" className="fix-summary" onClick={() => setFixOpen((v) => !v)}>
+            <div>
+              <p className="headline">
+                {humanFix.commits.length} commit{humanFix.commits.length === 1 ? "" : "s"} ·{" "}
+                {humanFix.commits[0]?.author_kind} · {humanFix.commits[0]?.authored_at.slice(0, 10)}
+              </p>
+              <p className="detail">
+                {humanFix.files.length} file{humanFix.files.length === 1 ? "" : "s"} · +
+                {humanFix.files.reduce((s, f) => s + f.additions, 0)} / −{humanFix.files.reduce((s, f) => s + f.deletions, 0)}
+              </p>
+            </div>
+            <span className="toggle-glyph">{fixOpen ? "−" : "+"}</span>
+          </button>
+
+          {bigFix && (
+            <div className="warning-banner">
+              ⚠ This PR stayed open a long time. Some of these changes may be unrelated to the fix.
+            </div>
+          )}
+
+          {fixOpen && (
+            <div className="fix-files">
+              {humanFix.files.map((f) => (
+                <FixFile key={f.path} file={f} />
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      <p className="case-nav">
+        <button type="button" onClick={() => step(-1)}>
+          ◀ previous
+        </button>{" "}
+        ·{" "}
+        <button type="button" onClick={() => step(1)}>
+          next ▶
+        </button>{" "}
+        <span className="context">within the active filter</span>
+      </p>
+    </section>
+  );
+}
