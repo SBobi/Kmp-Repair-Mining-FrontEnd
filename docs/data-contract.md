@@ -70,9 +70,38 @@ en una pantalla. `data.ts` expone `second_review` para lo que quiera declarar pr
 | `probes[]` | array | `{target, stage, status, has_parseable_error, jdk_version}` |
 | `bot_pr` | objeto o `null` | `{author_login, title, body_excerpt, labels}` — 94/94 |
 | `dependency_diff` | objeto o `null` | `{files: [{path, additions, deletions, patch}]}` — 94/94 |
-| `human_fix` | objeto o `null` | `{commits: [...], files: [...]}` — 94/94 |
+| `human_fix` | objeto o `null` | `{commits: [...], files: [...]}` — 94/94, ver abajo |
 | `dependency_change` | objeto o `null` | `{label, from, to}` — **nunca null en los datos**, ver abajo |
 | `bump_count` | int | cuántas líneas con versión añade el diff del bot |
+| `license` | objeto | `{spdx, resolved_at, url}` — **nunca null**, ver abajo |
+
+### `human_fix.commits[]`
+
+```
+{ sha, author_kind, authored_at, message }
+```
+
+`author_kind` es `human` \| `bot` \| `harness`. **No hay nombre ni correo del autor**: el
+corpus no los publica. El pipeline sí los lee —los necesita para seleccionar— y los
+sustituye por este campo antes de escribir el archivo, así que esta app nunca los ve. Ver
+`Kmp-Repair-Mining/docs/ethics.md` §3.
+
+En los 94 casos, los 149 commits son `human`: los de bot ya los descartó `is_foreign_commit`
+aguas arriba, y los del harness los descartó la regla 5. `data.test.ts` lo verifica.
+
+### `license`
+
+La licencia de los fragmentos de diff que el caso incrusta, **resuelta a su propio
+`base_sha`** y no al estado actual del repositorio: `msasikanth/twine` relicenció
+Apache-2.0 → GPL-3.0 a mitad de campaña, así que dos de sus tres casos son Apache-2.0 y
+consultar la API hoy los etiquetaría mal.
+
+- `spdx`: `Apache-2.0` (57) \| `GPL-3.0` (20) \| `MIT` (16) \| `BSD-3-Clause` (1)
+- `resolved_at`: siempre igual a `pull_request.base_sha`
+- `url`: el texto de licencia en ese commit exacto
+
+`CaseView` lo enlaza en la cabecera del caso. No es decorativo: mostrar código ajeno sin
+nombrar su licencia es lo que este campo vino a arreglar.
 
 ### `probes[]`
 

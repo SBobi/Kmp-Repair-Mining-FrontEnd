@@ -1,7 +1,14 @@
 Kmp-Repair-Mining-FrontEnd
 Copyright (c) 2026 Santiago Bobadilla Suárez
 
-This site renders `data/gold_manifest.enriched.json`, produced by Kmp-Repair-Mining.
+`LICENSE` is plain MIT and covers the site code. It is deliberately kept free of
+any other prose so that automated licence detection reads it as MIT rather than
+"Other" — this file carries everything else.
+
+This site renders `data/gold_manifest.enriched.json`, produced by
+Kmp-Repair-Mining. That data is licensed CC-BY-4.0 by the corpus, except for the
+embedded third-party fragments described below, which the corpus does not own
+either.
 
 --------------------------------------------------------------------------------
 EMBEDDED THIRD-PARTY CODE
