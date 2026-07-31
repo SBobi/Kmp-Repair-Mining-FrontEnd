@@ -32,11 +32,15 @@ Este documento describe únicamente **la forma del archivo y lo que la app puede
 ## Estructura
 
 ```
-{ generated_at, gold_count, definition, host_environment,
+{ generated_at, attribution, privacy, gold_count, definition, host_environment,
   target_task_patterns, reproduce, second_review, cases: [ … 94 … ] }
 ```
 
-Los bloques de cabecera son metadata de la campaña (definiciones en prosa, entorno del host
+`attribution` y `privacy` son los dos bloques que esta app tiene la obligación de honrar:
+de quién es el código embebido y bajo qué licencia, y qué identificadores el corpus no
+publica. El pie de página los refleja; no son decorativos.
+
+El resto de la cabecera es metadata de la campaña (definiciones en prosa, entorno del host
 con su nota de amenaza a la validez, patrones de tarea Gradle por target, instrucciones de
 reproducción, y el informe de la segunda revisión). **Ningún componente de `src/views/` los
 lee**: la app muestra casos, y el contexto de la campaña se cuenta en estos documentos, no

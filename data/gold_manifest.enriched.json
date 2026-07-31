@@ -27,7 +27,7 @@
     "ios_sdk": "26.2",
     "cocoapods": "1.16.2",
     "ruby": "3.4.8",
-    "android_sdk": "/Users/sbobi/Library/Android/sdk",
+    "android_sdk": "present at the default macOS location (~/Library/Android/sdk)",
     "note": "Only ONE Xcode/CocoaPods was installed for the whole campaign, whereas five JDKs were pinned and selected per repo. Of 15 iOS base failures, 4 are attributable to that single-version iOS toolchain — see docs/decisions/0009-*.md."
   },
   "target_task_patterns": {
