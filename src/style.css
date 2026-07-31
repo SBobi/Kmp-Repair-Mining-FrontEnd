@@ -579,6 +579,5 @@ h1, h2, h3, .serif {
   border-top: 1px solid var(--rule, #e4e0d7);
   color: var(--muted);
   font: 400 13px/1.6 var(--sans);
-  max-width: 72ch;
 }
 .attribution p { margin: 0 0 8px; }

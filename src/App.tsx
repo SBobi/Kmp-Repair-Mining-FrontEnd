@@ -53,7 +53,7 @@ function Attribution() {
         Commit author names and e-mail addresses are not published. Repository, PR number and
         commit SHA are, because reproducibility needs them, so this is pseudonymisation and not
         anonymisation. To request erasure of data concerning you:{" "}
-        <a href="mailto:bobadillasuarezsantiago@gmail.com">bobadillasuarezsantiago@gmail.com</a>.
+        <a href="mailto:s.bobadilla@uniandes.edu.co">s.bobadilla@uniandes.edu.co</a>.
       </p>
     </footer>
   );

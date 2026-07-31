@@ -11,7 +11,7 @@
     "direct_identifiers_removed": "Commit author names and e-mail addresses are not published. `author_kind` (human/bot/harness) carries the only distinction the analysis uses.",
     "this_is_pseudonymisation_not_anonymisation": "Every case keeps its repository, PR number and commit SHA because reproducibility requires them, and a SHA still resolves to a named author on the public host. What this removes is the aggregation: the artifact is not, by itself, a directory of contact details. Stated as a limitation, not a claim.",
     "commit_messages_are_retained": "They are technical content needed to read the repair, and are not direct identifiers.",
-    "erasure_requests": "Anyone identifiable in this dataset may request removal of data concerning them at bobadillasuarezsantiago@gmail.com; a corrected version will be published and the superseded one marked."
+    "erasure_requests": "Anyone identifiable in this dataset may request removal of data concerning them at s.bobadilla@uniandes.edu.co; a corrected version will be published and the superseded one marked."
   },
   "gold_count": 94,
   "definition": {
