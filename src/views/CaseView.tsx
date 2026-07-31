@@ -93,9 +93,17 @@ export function CaseView({ route }: { route: Extract<Route, { name: "case" }> })
         <div>
           <div style={{ marginBottom: 32 }}>
             <h3>What was updated</h3>
-            <p style={{ font: "600 16px var(--sans)", margin: "0 0 6px" }}>
-              {change.label} {change.from && `${change.from} → `}
-              {change.to}
+            <p className="bump">
+              <span className="dep">{change.label}</span>
+              {change.from && (
+                <>
+                  <span className="ver">{change.from}</span>
+                  <span className="arrow" aria-hidden="true">
+                    →
+                  </span>
+                </>
+              )}
+              <span className="ver to">{change.to}</span>
             </p>
             {dependencyFile && <DiffView patch={dependencyFile.patch} />}
           </div>

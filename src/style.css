@@ -395,6 +395,45 @@ h1, h2, h3, .serif {
   margin: 0 0 12px;
 }
 
+/* The one fact the whole case turns on: which version moved. It read as body text before,
+   which buried it under the diff right below. */
+.bump {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+  padding: 14px 18px;
+  background: linear-gradient(90deg, var(--cream) 0%, var(--cream-soft) 100%);
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid var(--ember);
+  border-radius: 8px;
+}
+.bump .dep {
+  font: 700 18px var(--sans);
+  color: var(--navy);
+  margin-right: 2px;
+  overflow-wrap: anywhere;
+}
+.bump .ver {
+  font: 600 14px ui-monospace, monospace;
+  padding: 4px 10px;
+  border-radius: 5px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.bump .ver.to {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+  font-weight: 700;
+}
+.bump .arrow {
+  color: var(--ember);
+  font: 700 16px var(--sans);
+}
+
 .code-block {
   background: var(--code-bg);
   color: var(--code-text);
