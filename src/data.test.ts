@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  experimentalWarning,
   cases,
   dependencyChangeLabel,
   EMPTY_FILTERS,
@@ -95,13 +96,18 @@ describe("gold_manifest.enriched.json — the contract this app is handed", () =
     const c = cases.find((x) => x.id === "Oztechan/CCC#3464")!;
     expect(c.human_fix!.commits).toHaveLength(2);
     expect(c.human_fix!.files.map((f) => f.path)).toContain("gradle/libs.versions.toml");
-    // Nothing anywhere still carries another PR's squash-merge or a bot's commit — the
-    // UI shows these commits as "the human fix" and would be lying otherwise.
+    // Nothing anywhere still carries a bot's commit — the UI shows these as "the human fix"
+    // and would be lying otherwise.
+    //
+    // This used to also parse `commit.message` for a squash-merge `(#N)` suffix and check it
+    // against this case's PR number. That assertion is gone because the data is: commit
+    // messages are withheld from the public artifact (third-party prose, and a hint at the
+    // repair). The invariant still holds — it is enforced upstream in `corpus-mining enrich`,
+    // where the message is still in hand. A viewer cannot check what it is not given, and
+    // pretending otherwise would be the more dishonest option.
     for (const c of cases) {
       for (const commit of c.human_fix?.commits ?? []) {
         expect(commit.author_kind).toBe("human");
-        const squashed = commit.message.match(/\(#(\d+)\)\s*$/);
-        if (squashed) expect(squashed[1]).toBe(String(c.pull_request.number));
       }
     }
   });
@@ -223,6 +229,24 @@ describe("the shipped manifest carries no direct identifiers", () => {
     expect(raw).not.toContain('"author_name"');
   });
 
+  it("publishes no commit messages, PR bodies or local paths", () => {
+    // Checked on the shipped bytes rather than the type: the type says what this app expects,
+    // the file is what actually gets served. The e-mail incident was exactly this gap — the
+    // UI never rendered the field, and it was downloadable all the same.
+    for (const withheld of ['"message"', '"body_excerpt"', '"local_mirror"', '"mirror_present"']) {
+      expect(raw).not.toContain(withheld);
+    }
+  });
+
+  it("marks every case as experimental output that no maintainer reviewed", () => {
+    // Machine-readable, so a script consuming this file reaches the same conclusion as
+    // someone reading the banner in the UI (audit A18).
+    for (const c of cases) {
+      expect(c.experimental_only).toBe(true);
+      expect(c.maintainer_reviewed).toBe(false);
+    }
+  });
+
   it("carries author_kind instead, for every human-fix commit", () => {
     for (const c of cases) {
       for (const commit of c.human_fix?.commits ?? []) {
@@ -234,10 +258,87 @@ describe("the shipped manifest carries no direct identifiers", () => {
   it("names the licence of every case it renders", () => {
     expect(cases).toHaveLength(94);
     for (const c of cases) {
-      expect(["Apache-2.0", "MIT", "GPL-3.0", "BSD-3-Clause"]).toContain(c.license.spdx);
+      // Exact SPDX expressions, no bare `GPL-3.0`: the deprecated identifier does not say
+      // whether a downstream consumer may redistribute under a later licence version, and
+      // that is the one thing it exists to tell them.
+      expect(["Apache-2.0", "MIT", "BSD-3-Clause", "GPL-3.0-only", "GPL-3.0-or-later"]).toContain(
+        c.license.spdx,
+      );
       // Resolved to the mined commit, not to the repo's state today.
       expect(c.license.resolved_at).toBe(c.pull_request.base_sha);
       expect(c.license.url).toContain(c.pull_request.base_sha);
     }
+  });
+});
+
+describe("offline licence texts", () => {
+  // Resolved by Vite at build time, so this needs no filesystem access and no node types:
+  // the keys are exactly the files the site will serve under /third_party_licenses/.
+  const served = new Set(
+    Object.keys(import.meta.glob("../public/third_party_licenses/*")).map(
+      (path) => path.split("/").pop()!,
+    ),
+  );
+
+  it("every case points at a licence text this site serves", () => {
+    // A17's criterion says the licence has to work with no network. The manifest used to
+    // carry only a github.com URL, which stops resolving when the repository is renamed,
+    // made private or the reader is offline — the same defect A04 fixed for the corpus,
+    // surviving in the surface an artifact evaluator opens first.
+    expect(cases.filter((c) => !c.license.local_text).map((c) => c.id)).toEqual([]);
+
+    const absent = [...new Set(cases.map((c) => c.license.local_text!))].filter(
+      (name) => !served.has(name),
+    );
+    expect(absent).toEqual([]);
+    expect(served.size).toBeGreaterThan(90);
+  });
+
+  it("serves the same bytes the corpus audited, not an older copy", async () => {
+    // A missing file is obvious; a stale one is not, and a copy left behind is exactly how
+    // this viewer kept serving commit messages and mirror paths for months. The corpus
+    // records the SHA-256 of each licence text at its mined commit; this compares it against
+    // what the site will actually hand a reader.
+    const files = import.meta.glob("../public/third_party_licenses/*", {
+      query: "?raw",
+      import: "default",
+      eager: false,
+    });
+    const byName = new Map(
+      Object.entries(files).map(([path, load]) => [path.split("/").pop()!, load]),
+    );
+
+    const stale: string[] = [];
+    const seen = new Set<string>();
+    for (const c of cases) {
+      const name = c.license.local_text!;
+      if (seen.has(name)) continue;
+      seen.add(name);
+      const text = (await byName.get(name)!()) as string;
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      const hex = [...new Uint8Array(digest)]
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+      if (hex !== c.license.local_text_sha256) stale.push(name);
+    }
+    expect(stale).toEqual([]);
+  });
+});
+
+describe("the non-production warning", () => {
+  it("is the artifact's own wording, not this site's retyping of it", () => {
+    // Three copies existed and none imported the others: the notice inside the deposited
+    // corpus, the run-provenance model, and this site's banner. That is exactly how "academic
+    // quotation" survived being corrected — it lived twice, and one copy was fixed (A02/A26).
+    expect(experimentalWarning).toContain("Research artifact.");
+    expect(experimentalWarning).toContain("compilation criterion");
+    expect(experimentalWarning).toContain("not reviewed by any project's maintainers");
+    expect(experimentalWarning).toContain("Do not apply them to a production system");
+  });
+
+  it("says the same thing the per-case metadata says", () => {
+    // A reader sees the banner; a script reads the flags. They must not be able to disagree.
+    expect(cases.every((c) => c.experimental_only && !c.maintainer_reviewed)).toBe(true);
+    expect(experimentalWarning.length).toBeGreaterThan(80);
   });
 });

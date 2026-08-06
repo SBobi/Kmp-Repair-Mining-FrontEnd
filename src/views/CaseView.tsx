@@ -67,11 +67,26 @@ export function CaseView({ route }: { route: Extract<Route, { name: "case" }> })
               view PR on GitHub ↗
             </a>{" "}
             ·{" "}
-            {/* The diffs below are this project's code, not ours. Naming the licence it
-                carried at the mined commit is the attribution that entitles us to show it. */}
-            <a href={selected.license.url} target="_blank" rel="noreferrer" title={`Licence text at ${selected.license.resolved_at.slice(0, 7)}`}>
-              {selected.license.spdx} ↗
-            </a>
+            {/* The diffs below are this project's code, not ours. Naming the licence is
+                attribution, not permission — an earlier version of this comment claimed it
+                "entitles us to show it", which overstates what a label does. The basis for
+                redistributing is complying with that licence per element; the notices
+                themselves travel in exports/third_party_licenses/, stored locally so they
+                resolve without this link. */}
+            {selected.license.local_text ? (
+              <a
+                href={`${import.meta.env.BASE_URL}third_party_licenses/${selected.license.local_text}`}
+                target="_blank"
+                rel="noreferrer"
+                title={`Licence text as it stood at ${selected.license.resolved_at.slice(0, 7)}, served from this site`}
+              >
+                {selected.license.spdx} ↗
+              </a>
+            ) : (
+              <a href={selected.license.url} target="_blank" rel="noreferrer">
+                {selected.license.spdx} ↗
+              </a>
+            )}
           </p>
           <p className="shas" title="click to copy the full SHA" onClick={() => navigator.clipboard?.writeText(selected.pull_request.base_sha)}>
             {selected.pull_request.base_sha.slice(0, 7)} →{" "}
@@ -81,7 +96,7 @@ export function CaseView({ route }: { route: Extract<Route, { name: "case" }> })
           </p>
         </div>
         <span className="badge" style={{ background: "#f4f2ec", color: "#1d3b62" }}>
-          {selected.bot_pr?.author_login ?? selected.dependency_update.kind}
+          {selected.bot_pr?.author_login ?? selected.update_kind}
         </span>
       </div>
 
@@ -135,6 +150,15 @@ export function CaseView({ route }: { route: Extract<Route, { name: "case" }> })
       {humanFix && (
         <div>
           <h3>Human fix</h3>
+          {/* Before the diff, not after it, and on every case rather than once at the root
+              (audit A18). Someone arriving on a deep link never sees a site-wide banner. */}
+          <div className="warning-banner">
+            ⚠ Third-party code, shown under <strong>{selected.license.spdx}</strong> as it stood at{" "}
+            <code>{selected.license.resolved_at.slice(0, 7)}</code>. Copyright remains with{" "}
+            {selected.repo.owner}. This is a research excerpt, validated only against this
+            study&rsquo;s compilation criterion — not reviewed by the project&rsquo;s
+            maintainers, and not to be applied to a production system.
+          </div>
           <button type="button" className="fix-summary" onClick={() => setFixOpen((v) => !v)}>
             <div>
               <p className="headline">

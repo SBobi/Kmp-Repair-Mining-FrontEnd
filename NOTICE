@@ -5,22 +5,40 @@ Copyright (c) 2026 Santiago Bobadilla Suárez
 any other prose so that automated licence detection reads it as MIT rather than
 "Other" — this file carries everything else.
 
-This site renders `data/gold_manifest.enriched.json`, produced by
-Kmp-Repair-Mining. That data is licensed CC-BY-4.0 by the corpus, except for the
-embedded third-party fragments described below, which the corpus does not own
-either.
+This site renders `data/public_manifest_v1.json`, emitted by `corpus-mining
+publish` from the frozen corpus. It is a build artifact, not a source: regenerate
+it rather than editing it.
+
+CC-BY-4.0 covers only what the corpus itself authored — the selection, the
+structure, the probe results, the statistics and the prose. It does NOT cover the
+embedded third-party fragments described below, which are expressly excluded from
+that grant: the corpus can license only what it holds rights in.
 
 --------------------------------------------------------------------------------
 EMBEDDED THIRD-PARTY CODE
 --------------------------------------------------------------------------------
 
-The manifest embeds unified-diff fragments of 19 third-party repositories. Those
-fragments remain the work of their original authors under the licence of the
-project they came from, resolved to the commit that was mined. Each case links
-that licence text. This project claims no ownership over them.
+The manifest embeds 642,912 bytes of unified-diff fragments across 643 patches,
+from 19 third-party repositories. Those fragments remain the work of their
+original authors under the licence of the project they came from, resolved to the
+commit that was mined. This project claims no ownership over them and grants no
+rights in them.
 
-    Apache-2.0    57 cases    MIT           16 cases
-    GPL-3.0       20 cases    BSD-3-Clause   1 case
+    Apache-2.0        57 cases    MIT               16 cases
+    GPL-3.0-only      11 cases    GPL-3.0-or-later   9 cases
+    BSD-3-Clause       1 case
+
+The copyleft cases carry an exact SPDX expression rather than the deprecated bare
+`GPL-3.0`, because `-only` and `-or-later` grant a downstream consumer different
+rights and the choice belongs to each project. It was read from each project's own
+files, not from the licence text: a verbatim GPLv3 file ends with the FSF's "How to
+Apply These Terms" appendix, which contains the or-later sentence as an instruction
+to a future author rather than as any project's grant.
+
+Linking a licence is attribution, not permission. The notices themselves — the
+licence text as it stood at each mined commit, with its SHA-256 — travel in
+Kmp-Repair-Mining/exports/third_party_licenses/, stored locally so the obligations
+resolve with no network access.
 
 Full table and reasoning: Kmp-Repair-Mining/docs/ethics.md
 

@@ -44,7 +44,7 @@ export function IndexView({ initialParams }: { initialParams: URLSearchParams })
   const currentParams = paramsFromFilters(filters);
 
   const targetCounts = optionCounts(filterCases(cases, { ...filters, targets: [] }), (c) => c.repair_signal.broken_targets);
-  const kindCounts = optionCounts(filterCases(cases, { ...filters, kinds: [] }), (c) => [c.dependency_update.kind]);
+  const kindCounts = optionCounts(filterCases(cases, { ...filters, kinds: [] }), (c) => [c.update_kind]);
   const jdkCounts = optionCounts(filterCases(cases, { ...filters, jdks: [] }), (c) =>
     c.requirements.jdk_version !== null ? [c.requirements.jdk_version] : [],
   );

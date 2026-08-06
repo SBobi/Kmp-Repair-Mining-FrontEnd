@@ -28,8 +28,11 @@ export interface FileDiff {
 interface BotPr {
   author_login: string | null;
   title: string | null;
-  body_excerpt: string;
   labels: string[];
+  // `body_excerpt` is gone: 46,749 bytes of free text carrying 321 URLs, withheld from the
+  // public artifact because free text is where unexpected personal data lives and none of it
+  // was needed to understand a build failure. See the mining repo's
+  // domain/publication_policy.py.
 }
 
 interface DependencyDiff {
@@ -48,7 +51,10 @@ interface HumanFixCommit {
   // repo's docs/ethics.md — `author_kind` is the only distinction the analysis ever used.
   author_kind: "human" | "bot" | "harness";
   authored_at: string;
-  message: string;
+  // `message` is gone. 149 messages, 5,586 bytes written by identifiable people, and an
+  // audit found solution-indicating terms in 115 of them — third-party prose and a hint at
+  // the answer at the same time. The SHA above still resolves the message on the public host
+  // for anyone auditing, so nothing reproducible is lost.
 }
 
 interface HumanFix {
@@ -62,8 +68,8 @@ export interface GoldCase {
     owner: string;
     name: string;
     clone_url: string;
-    local_mirror: string;
-    mirror_present: boolean;
+    // No `local_mirror` / `mirror_present`: the mining machine's directory layout, which a
+    // third party cannot reproduce and does not need.
   };
   pull_request: {
     number: number;
@@ -72,12 +78,12 @@ export interface GoldCase {
     head_sha: string;
     base_commit_date: string | null;
   };
-  dependency_update: {
-    name: string;
-    version_from: string;
-    version_to: string;
-    kind: UpdateKind;
-  };
+  // `dependency_update` is gone: a guess parsed from the PR title that disagreed with the
+  // real diff in 86 of 94 cases and was literally `"unknown"` in many. `dependency_change`
+  // below, read off the diff, is the canonical record and always non-null. Its `kind` is the
+  // one part worth keeping, and it comes from the pipeline's own column rather than the
+  // parsed block.
+  update_kind: UpdateKind;
   repair_signal: {
     broken_targets: string[];
     broken_families: string[];
@@ -113,7 +119,26 @@ export interface GoldCase {
   // base_sha rather than to the repository's present state — msasikanth/twine relicensed
   // mid-campaign, so its cases differ from each other. Rendered, not decorative: showing
   // someone else's code without naming its licence is what this replaces.
-  license: { spdx: string; resolved_at: string; url: string };
+  // `local_text` names the licence text inside `public/third_party_licenses/`, which ships
+  // with the site. The `url` is a github.com link and stops resolving the moment the
+  // repository is renamed, made private, or the reader is offline — and this page is the
+  // first surface an artifact evaluator opens. Naming a licence is attribution; carrying
+  // its text is what the licence families actually require.
+  license: {
+    spdx: string;
+    resolved_at: string;
+    url: string;
+    local_text: string | null;
+    // Hash of that text, so a *stale* copy is caught and not only a missing one. The site
+    // keeps its own copy of the package, and a copy left behind is precisely how this
+    // viewer served withdrawn fields for months.
+    local_text_sha256: string | null;
+  };
+  // Machine-readable counterpart of the banner the UI shows (audit A18). A consumer
+  // scripting against this file must reach the same conclusion as someone reading the page:
+  // these patches are experimental output, and no maintainer has reviewed them.
+  experimental_only: true;
+  maintainer_reviewed: false;
 }
 
 // The corpus's account of why these cases and not the other 38. Carried in the file so
@@ -130,6 +155,12 @@ interface SecondReview {
 }
 
 export interface Manifest {
+  // The corpus's own wording of the non-production warning. Rendered rather than
+  // rewritten: three copies of this sentence existed — the deposited notice, the run
+  // provenance model and this site's banner — and none imported the others. That is the
+  // shape of the defect where 'academic quotation' survived being corrected once, because
+  // it lived twice and only one copy was fixed (audit A02/A26).
+  warning: string;
   second_review: SecondReview;
   cases: GoldCase[];
 }

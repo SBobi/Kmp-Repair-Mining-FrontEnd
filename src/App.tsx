@@ -1,4 +1,4 @@
-import { cases } from "./data";
+import { cases, experimentalWarning } from "./data";
 import { useRoute } from "./routes";
 import { CaseView } from "./views/CaseView";
 import { IndexView } from "./views/IndexView";
@@ -25,10 +25,27 @@ export function App() {
         </nav>
       </header>
 
+      <ExperimentalBanner />
+
       {route.name === "index" && <IndexView initialParams={route.params} />}
       {route.name === "case" && <CaseView route={route} />}
 
       <Attribution />
+    </div>
+  );
+}
+
+// At the root as well as on every case (audit A18). Both, because they catch different
+// readers: someone browsing the index sees this one, someone arriving on a deep link to a
+// single case sees the per-case banner and never passes through here.
+function ExperimentalBanner() {
+  // Rendered from the manifest, not retyped. The same sentence lived in three places that did
+  // not import each other — the deposited notice, the run-provenance model and this file — and
+  // a banner that drifts from the warning inside the artifact is the failure this banner is
+  // supposed to prevent. `data.test.ts` fails if the two stop matching.
+  return (
+    <div className="warning-banner" role="note" style={{ margin: "24px 0 0" }}>
+      ⚠ {experimentalWarning}
     </div>
   );
 }

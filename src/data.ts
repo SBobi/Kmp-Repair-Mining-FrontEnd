@@ -15,7 +15,12 @@
 // rest. Convenience was the reason it was here, and convenience is not a reason for a
 // viewer to hold half the definition of a corpus.
 
-import manifestJson from "../data/gold_manifest.enriched.json";
+// `public_manifest_v1.json` is emitted by `corpus-mining publish` from the frozen corpus — a
+// build artifact, never edited here. The viewer used to import a hand-copied
+// `gold_manifest.enriched.json`, and that copy is how this app kept serving commit messages,
+// local mirror paths and a deprecated `GPL-3.0` identifier long after the corpus itself had
+// stopped publishing them. One source, derived, regenerable with one command.
+import manifestJson from "../data/public_manifest_v1.json";
 import type { GoldCase, Manifest, UpdateKind } from "./types";
 
 const manifest = manifestJson as Manifest;
@@ -25,6 +30,11 @@ export const cases: GoldCase[] = manifest.cases;
 // The corpus's own account of why these 94 and not the other 38. Nothing renders it;
 // it exists so data.test.ts can assert the audit trail travelled with the data.
 export const secondReview = manifest.second_review;
+
+// The non-production warning, taken from the artifact instead of retyped here. This site is
+// one of three places the sentence used to live independently, and a warning that drifts from
+// the one inside the deposited file is worse than a warning nobody wrote twice.
+export const experimentalWarning: string = manifest.warning;
 
 export function repoSlug(c: GoldCase): string {
   return `${c.repo.owner}/${c.repo.name}`;
@@ -71,7 +81,7 @@ export function hasActiveFilters(f: Filters): boolean {
 function matchesSearch(c: GoldCase, search: string): boolean {
   const q = search.trim().toLowerCase();
   if (!q) return true;
-  const haystack = [c.id, c.repo.owner, c.repo.name, c.dependency_update.name, c.bot_pr?.title ?? ""]
+  const haystack = [c.id, c.repo.owner, c.repo.name, c.dependency_change?.label ?? "", c.bot_pr?.title ?? ""]
     .join(" ")
     .toLowerCase();
   return haystack.includes(q);
@@ -84,7 +94,7 @@ export function matchesFilters(c: GoldCase, f: Filters): boolean {
   if (f.repos.length && !f.repos.includes(repoSlug(c))) return false;
   if (f.families.length && !f.families.includes(familyBucket(c))) return false;
   if (f.targets.length && !f.targets.some((t) => c.repair_signal.broken_targets.includes(t))) return false;
-  if (f.kinds.length && !f.kinds.includes(c.dependency_update.kind)) return false;
+  if (f.kinds.length && !f.kinds.includes(c.update_kind)) return false;
   if (f.jdks.length && (c.requirements.jdk_version === null || !f.jdks.includes(c.requirements.jdk_version)))
     return false;
   return true;
