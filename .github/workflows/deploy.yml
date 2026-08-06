@@ -1,8 +1,27 @@
+# Builds, checks and publishes the viewer.
+#
+# This workflow deploys, which makes its checks the last thing standing between a defect and a
+# public page. Two were added after the coherence audit found the built site could ship without
+# the evidence it links to:
+#
+#   * the attribution package must survive into `dist/`. The page links each case's licence to
+#     `third_party_licenses/`, and A17's criterion is that the licence resolve with no network.
+#     If the build drops those files the published page links to 404s, and every visitor sees
+#     an attribution that does not resolve.
+#   * `npm test` must run *before* the artifact is uploaded, not merely before deployment. It
+#     already did; the ordering is now explicit so a later edit cannot reorder it by accident.
+#
+# `npm run build` is `tsc -b && vite build`, so type errors fail the build step — there is no
+# separate typecheck job and no need for one.
+#
+# Pull requests run the checks and stop there. Only `main` deploys.
+
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -24,14 +43,35 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
+
+      # Before the build, so a failure costs a few seconds rather than a full compile. Among
+      # these: every case names a licence text this site serves, and the bytes of each match
+      # the SHA-256 the corpus recorded at the mined commit. A missing file is easy to notice;
+      # a stale copy is not, and a stale copy is how this viewer served withdrawn fields for
+      # months after the corpus stopped publishing them.
       - run: npm test
+
+      - run: npm run build
+
+      - name: the built site carries the attribution package
+        run: |
+          set -o pipefail
+          count=$(find dist/third_party_licenses -type f | wc -l | tr -d ' ')
+          echo "licence files in dist/: $count"
+          if [ "$count" -lt 90 ]; then
+            echo "::error::the build dropped the attribution package — the published page"
+            echo "::error::would link each case's licence to a file that is not there"
+            exit 1
+          fi
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
     needs: build
+    # Pull requests check; they do not publish.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
