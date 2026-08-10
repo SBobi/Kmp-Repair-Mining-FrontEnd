@@ -181,7 +181,7 @@ export function CaseView({ route }: { route: Extract<Route, { name: "case" }> })
           </button>
 
           {bigFix && (
-            <div className="warning-banner">
+            <div className="warning-banner caution">
               ⚠ This PR stayed open a long time. Some of these changes may be unrelated to the fix.
             </div>
           )}

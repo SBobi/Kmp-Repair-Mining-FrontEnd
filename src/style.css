@@ -402,7 +402,7 @@ h1, h2, h3, .serif {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  margin: 0 0 12px;
+  margin: 0 0 20px;
   padding: 14px 18px;
   background: linear-gradient(90deg, var(--cream) 0%, var(--cream-soft) 100%);
   border: 1px solid var(--border-soft);
@@ -521,6 +521,7 @@ h1, h2, h3, .serif {
   font: inherit;
   color: inherit;
   text-align: left;
+  margin-top: 20px;
 }
 .fix-summary .headline {
   font: 500 16px var(--sans);
@@ -544,11 +545,16 @@ h1, h2, h3, .serif {
   font: 500 15px var(--sans);
   color: var(--ember);
   background: #fdf3f0;
-  margin-top: 10px;
+  margin-top: 20px;
+}
+.warning-banner.caution {
+  border-color: var(--gold);
+  color: #7a5c00;
+  background: #fdf8e6;
 }
 
 .fix-files {
-  margin-top: 14px;
+  margin-top: 20px;
   display: flex;
   flex-direction: column;
   gap: 8px;
