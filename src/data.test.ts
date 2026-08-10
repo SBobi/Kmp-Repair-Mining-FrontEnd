@@ -21,7 +21,7 @@ import type { GoldCase } from "./types";
 // (tests/interfaces/test_campaign_enrich.py). What this repo is entitled to assert is
 // that the file it was handed is the file it was promised — so a dataset swapped for a
 // stale or half-generated one fails here instead of rendering silently wrong.
-describe("gold_manifest.enriched.json — the contract this app is handed", () => {
+describe("public_manifest_v1.json — the contract this app is handed", () => {
   it("loads 94 cases across 19 repos", () => {
     expect(cases).toHaveLength(94);
     expect(new Set(cases.map(repoSlug)).size).toBe(19);
@@ -118,6 +118,37 @@ describe("gold_manifest.enriched.json — the contract this app is handed", () =
       expect(base.length).toBeGreaterThanOrEqual(2);
       expect(base.every((p) => p.status === "green")).toBe(true);
     }
+  });
+});
+
+describe("the operational docs point at the artifact this app actually reads", () => {
+  // M08: README, stack.md, spec.md and data-contract.md kept describing
+  // `gold_manifest.enriched.json` long after `data.ts` moved to the published manifest —
+  // and following those instructions is precisely how this site served withdrawn fields
+  // for months. Prose drifts silently; a test does not. Explanatory mentions are allowed
+  // and marked, because the reason the old name is wrong is worth keeping written down.
+  const docs = import.meta.glob("../{README.md,docs/*.md}", {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }) as Record<string, string>;
+
+  it("never tells a reader to copy the retired manifest", () => {
+    const offenders: string[] = [];
+    for (const [path, text] of Object.entries(docs)) {
+      for (const [n, line] of text.split("\n").entries()) {
+        if (!line.includes("gold_manifest.enriched")) continue;
+        // A shell instruction is the dangerous form; prose explaining the change is not.
+        if (/^\s*(cp|cd|corpus-mining)\b/.test(line) || line.trimStart().startsWith("data/")) {
+          offenders.push(`${path}:${n + 1} ${line.trim()}`);
+        }
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it("names the published manifest somewhere a reader will find it", () => {
+    expect(Object.values(docs).some((t) => t.includes("public_manifest_v1.json"))).toBe(true);
   });
 });
 
@@ -268,6 +299,20 @@ describe("the shipped manifest carries no direct identifiers", () => {
       expect(c.license.resolved_at).toBe(c.pull_request.base_sha);
       expect(c.license.url).toContain(c.pull_request.base_sha);
     }
+  });
+
+  it("carries holder evidence rather than letting the page infer one", () => {
+    // D21: the case banner used to read "Copyright remains with {repo.owner}", turning the
+    // account that hosts a repository into its rightsholder. The auditor measures whether
+    // the licence text names anyone; the page may only branch on that. If this field ever
+    // stops travelling, the banner has nothing to fall back on but the owner again.
+    for (const c of cases) {
+      expect(typeof c.license.names_a_holder).toBe("boolean");
+    }
+    // And the interesting branch has to be reachable: several projects ship the FSF/ASF
+    // template with the copyright line unfilled, so a viewer that never renders the
+    // "names nobody" case would be untested where it matters.
+    expect(cases.filter((c) => !c.license.names_a_holder).length).toBeGreaterThan(0);
   });
 });
 

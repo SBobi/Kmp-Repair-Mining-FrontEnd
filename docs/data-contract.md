@@ -1,13 +1,22 @@
-# Contrato de datos — `data/gold_manifest.enriched.json`
+# Contrato de datos — `data/public_manifest_v1.json`
 
 Un archivo, generado en otro repositorio, que esta app importa y muestra. **No se edita a
 mano y no se produce aquí.**
 
 ```bash
 # en ../Kmp-Repair-Mining
-corpus-mining --db data/exploration.db enrich
-cp data/gold_manifest.enriched.json ../Kmp-Repair-Mining-FrontEnd/data/
+corpus-mining publish
+cp exports/public_manifest_v1.json ../Kmp-Repair-Mining-FrontEnd/data/
+cp -R exports/third_party_licenses ../Kmp-Repair-Mining-FrontEnd/public/
 ```
+
+**La fuente cambió, y por eso el nombre también.** Hasta el 2026-08 esta app consumía
+`gold_manifest.enriched.json`, el manifiesto de trabajo del pipeline. Era una segunda
+copia del corpus con menos minimización que el `.db`, y por esa vía el sitio publicó
+mensajes de commit, `repo.local_mirror` y `bot_pr.body_excerpt` durante meses después de
+que el corpus dejara de hacerlo. `publish` deriva este archivo de `paper_corpus_v1.db`,
+que ya pasó por `publication_policy`, de modo que el visor no puede volver a servir un
+campo retirado ni adelantarse a uno nuevo.
 
 Todo lo que decide **qué casos contiene** el archivo —el enriquecimiento y las seis reglas
 de la segunda revisión que dejan 94 de los 132 casos gold del estudio— vive en el repo de

@@ -23,13 +23,20 @@ Build, preview y tests en [docs/stack.md](docs/stack.md#comandos).
 
 ## De dónde salen los datos
 
-`data/gold_manifest.enriched.json` lo genera `corpus-mining enrich` en el repo de minería,
+`data/public_manifest_v1.json` lo genera `corpus-mining publish` en el repo de minería,
 que es también donde se decide qué contiene:
 
 ```bash
-cd ../Kmp-Repair-Mining && corpus-mining --db data/exploration.db enrich
-cp ../Kmp-Repair-Mining/data/gold_manifest.enriched.json data/
+cd ../Kmp-Repair-Mining && corpus-mining publish
+cp ../Kmp-Repair-Mining/exports/public_manifest_v1.json data/
+cp -R ../Kmp-Repair-Mining/exports/third_party_licenses public/
 ```
+
+**No es `gold_manifest.enriched.json`, y la diferencia no es de nombre.** Ese archivo era
+el dataset de trabajo, y copiarlo acá es como esta app sirvió durante meses mensajes de
+commit, rutas de la máquina que minó y `GPL-3.0` deprecado después de que el corpus dejara
+de publicarlos. `publish` deriva el archivo del `.db` ya minimizado en su propia frontera de
+serialización, así que copiarlo no puede reintroducir un campo retirado (auditoría D15/M08).
 
 Esa etapa parte de los **132 casos gold del estudio** y aplica una segunda revisión de seis
 reglas —¿es un bump real? ¿su base prueba más que un solo target contado dos veces? ¿lo

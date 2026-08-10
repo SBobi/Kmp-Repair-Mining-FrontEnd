@@ -152,12 +152,19 @@ export function CaseView({ route }: { route: Extract<Route, { name: "case" }> })
           <h3>Human fix</h3>
           {/* Before the diff, not after it, and on every case rather than once at the root
               (audit A18). Someone arriving on a deep link never sees a site-wide banner. */}
+          {/* Attribution comes from the licence text, never from the account that hosts the
+              repository (audit D21). `repo.owner` says who published it, not who holds
+              copyright in it, and for 6 of the 19 repositories the licence names nobody at
+              all — so the page points at the text it ships instead of inventing a name. */}
           <div className="warning-banner">
             ⚠ Third-party code, shown under <strong>{selected.license.spdx}</strong> as it stood at{" "}
-            <code>{selected.license.resolved_at.slice(0, 7)}</code>. Copyright remains with{" "}
-            {selected.repo.owner}. This is a research excerpt, validated only against this
-            study&rsquo;s compilation criterion — not reviewed by the project&rsquo;s
-            maintainers, and not to be applied to a production system.
+            <code>{selected.license.resolved_at.slice(0, 7)}</code>.{" "}
+            {selected.license.names_a_holder
+              ? "Copyright remains with the rightsholders named in the licence text below."
+              : "The licence text names no copyright holder — the project left the template line unfilled — so none is stated here."}{" "}
+            This is a research excerpt, validated only against this study&rsquo;s compilation
+            criterion — not reviewed by the project&rsquo;s maintainers, and not to be applied
+            to a production system.
           </div>
           <button type="button" className="fix-summary" onClick={() => setFixOpen((v) => !v)}>
             <div>

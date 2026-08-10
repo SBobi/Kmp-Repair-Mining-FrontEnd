@@ -14,7 +14,7 @@
     "minimisation": "Fields withheld from this public artifact, applied after selection had run so the 94 cases are unchanged — bot_pr: body_excerpt; dependency_update: <entire block>; human_fix: commits[].message; repo: local_mirror, mirror_present. Rationale per field in src/corpus_mining/domain/publication_policy.py.",
     "privacy": "No commit author names or e-mail addresses are published. This is pseudonymisation, not anonymisation: a commit SHA still resolves to a named author on the public host, and that is stated as a limitation rather than claimed away.",
     "source_material": "All 19 repositories were screened before mining — public, non-archived, non-fork, OSI-licensed — against the authenticated GitHub REST API on 2026-07-30. That screening is an antecedent recorded in docs/ethics.md, not evidence this artifact carries: the responses were not preserved, re-querying today reports the repositories' present state rather than the state relied on, and GitHub's detection runs Licensee over the repository root without necessarily covering subdirectories, vendored code or file headers. It was never a legal determination. What this artifact does carry is checkable with no network: the licence text as it stood at each mined commit, with its SHA-256, and a per-file, per-commit audit of every source file the cases redistribute, in `third_party_licenses/`. That is the determination relied on.",
-    "verified_on": "2026-08-05"
+    "verified_on": "2026-08-09"
   },
   "warning": "Research artifact. The patches recorded here were validated only against this study's compilation criterion — not functional correctness, not security, not the conventions of the project of origin. They were not reviewed by any project's maintainers and were never submitted to them. Do not apply them to a production system.",
   "attribution": {
@@ -30,7 +30,7 @@
   "privacy": {
     "direct_identifiers_removed": "Commit author names and e-mail addresses are not published. `author_kind` (human/bot/harness) carries the only distinction the analysis uses.",
     "this_is_pseudonymisation_not_anonymisation": "Every case keeps its repository, PR number and commit SHA because reproducibility requires them, and a SHA still resolves to a named author on the public host. What this removes is the aggregation: the artifact is not, by itself, a directory of contact details. Stated as a limitation, not a claim.",
-    "commit_messages_are_retained": "They are technical content needed to read the repair, and are not direct identifiers.",
+    "repair_commit_messages_removed": "The 149 messages on the repair commits are not published. They are third-party prose written by identifiable people and they name the repair strategy in 52 of the 149, so they are withheld for privacy and for evaluation validity alike. The commit SHA still resolves each one on the public host for anyone auditing.",
     "erasure_requests": "Anyone identifiable in this dataset may request removal of data concerning them at s.bobadilla@uniandes.edu.co; a corrected version will be published and the superseded one marked."
   },
   "second_review": {
@@ -431,7 +431,8 @@
         "resolved_at": "5286e1b45a562f769f1a405537272cd2d37a1567",
         "url": "https://github.com/LiveFastEatTrashRaccoon/RaccoonForLemmy/blob/5286e1b45a562f769f1a405537272cd2d37a1567/LICENSE",
         "local_text": "LiveFastEatTrashRaccoon__RaccoonForLemmy__5286e1b45a56__LICENSE",
-        "local_text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        "local_text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -603,7 +604,8 @@
         "resolved_at": "3859554ee870e244009be5b866590562f8603493",
         "url": "https://github.com/LiveFastEatTrashRaccoon/RaccoonForLemmy/blob/3859554ee870e244009be5b866590562f8603493/LICENSE",
         "local_text": "LiveFastEatTrashRaccoon__RaccoonForLemmy__3859554ee870__LICENSE",
-        "local_text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        "local_text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -775,7 +777,8 @@
         "resolved_at": "b9ece61c245dc88f96ace8bca48be2711f9a2626",
         "url": "https://github.com/LiveFastEatTrashRaccoon/RaccoonForLemmy/blob/b9ece61c245dc88f96ace8bca48be2711f9a2626/LICENSE",
         "local_text": "LiveFastEatTrashRaccoon__RaccoonForLemmy__b9ece61c245d__LICENSE",
-        "local_text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        "local_text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -954,7 +957,8 @@
         "resolved_at": "c2321d78a117bc5af7e4bc4fe5b1c2ea020a8a1a",
         "url": "https://github.com/LiveFastEatTrashRaccoon/RaccoonForLemmy/blob/c2321d78a117bc5af7e4bc4fe5b1c2ea020a8a1a/LICENSE",
         "local_text": "LiveFastEatTrashRaccoon__RaccoonForLemmy__c2321d78a117__LICENSE",
-        "local_text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        "local_text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -1121,7 +1125,8 @@
         "resolved_at": "045b507db02bcf5e87ba1b3df021b8b3ee6fe221",
         "url": "https://github.com/LiveFastEatTrashRaccoon/RaccoonForLemmy/blob/045b507db02bcf5e87ba1b3df021b8b3ee6fe221/LICENSE",
         "local_text": "LiveFastEatTrashRaccoon__RaccoonForLemmy__045b507db02b__LICENSE",
-        "local_text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        "local_text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -1288,7 +1293,8 @@
         "resolved_at": "476757ffc2c4f19add55b1f76db94eda23a0361b",
         "url": "https://github.com/LiveFastEatTrashRaccoon/RaccoonForLemmy/blob/476757ffc2c4f19add55b1f76db94eda23a0361b/LICENSE",
         "local_text": "LiveFastEatTrashRaccoon__RaccoonForLemmy__476757ffc2c4__LICENSE",
-        "local_text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        "local_text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -1460,7 +1466,8 @@
         "resolved_at": "9fabe2e3a77243e735d1a12d53bc579dce213a89",
         "url": "https://github.com/LiveFastEatTrashRaccoon/RaccoonForLemmy/blob/9fabe2e3a77243e735d1a12d53bc579dce213a89/LICENSE",
         "local_text": "LiveFastEatTrashRaccoon__RaccoonForLemmy__9fabe2e3a772__LICENSE",
-        "local_text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        "local_text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -1788,7 +1795,8 @@
         "resolved_at": "aa9b61db14e88556c39f6e7bf46a426a007be963",
         "url": "https://github.com/LiveFastEatTrashRaccoon/RaccoonForLemmy/blob/aa9b61db14e88556c39f6e7bf46a426a007be963/LICENSE",
         "local_text": "LiveFastEatTrashRaccoon__RaccoonForLemmy__aa9b61db14e8__LICENSE",
-        "local_text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        "local_text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -2007,7 +2015,8 @@
         "resolved_at": "243a6c70cf46cad499f96ca703d05e9f968c7e0b",
         "url": "https://github.com/LiveFastEatTrashRaccoon/RaccoonForLemmy/blob/243a6c70cf46cad499f96ca703d05e9f968c7e0b/LICENSE",
         "local_text": "LiveFastEatTrashRaccoon__RaccoonForLemmy__243a6c70cf46__LICENSE",
-        "local_text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        "local_text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -2143,7 +2152,8 @@
         "resolved_at": "30959e94653cdf1b6a8a9a0f08156feefda754df",
         "url": "https://github.com/LiveFastEatTrashRaccoon/RaccoonForLemmy/blob/30959e94653cdf1b6a8a9a0f08156feefda754df/LICENSE",
         "local_text": "LiveFastEatTrashRaccoon__RaccoonForLemmy__30959e94653c__LICENSE",
-        "local_text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        "local_text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -2321,7 +2331,8 @@
         "resolved_at": "d743dded75efdd713b321ba49bc7bda2c342de42",
         "url": "https://github.com/Oztechan/CCC/blob/d743dded75efdd713b321ba49bc7bda2c342de42/LICENSE",
         "local_text": "Oztechan__CCC__d743dded75ef__LICENSE",
-        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876"
+        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -2516,7 +2527,8 @@
         "resolved_at": "b41acb462969a8701de6d526df3bc9a5c35b24b5",
         "url": "https://github.com/Oztechan/CCC/blob/b41acb462969a8701de6d526df3bc9a5c35b24b5/LICENSE",
         "local_text": "Oztechan__CCC__b41acb462969__LICENSE",
-        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876"
+        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -2682,7 +2694,8 @@
         "resolved_at": "e136817acfa6c383b1d00c1b564aa58735977e6e",
         "url": "https://github.com/Oztechan/CCC/blob/e136817acfa6c383b1d00c1b564aa58735977e6e/LICENSE",
         "local_text": "Oztechan__CCC__e136817acfa6__LICENSE",
-        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876"
+        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -2854,7 +2867,8 @@
         "resolved_at": "bad81395dacd7c8ed311a8065a77478d1f5c99bb",
         "url": "https://github.com/Oztechan/CCC/blob/bad81395dacd7c8ed311a8065a77478d1f5c99bb/LICENSE",
         "local_text": "Oztechan__CCC__bad81395dacd__LICENSE",
-        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876"
+        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -2991,7 +3005,8 @@
         "resolved_at": "f896cc910862b38b4b728de45a08e88ee1283929",
         "url": "https://github.com/Oztechan/CCC/blob/f896cc910862b38b4b728de45a08e88ee1283929/LICENSE",
         "local_text": "Oztechan__CCC__f896cc910862__LICENSE",
-        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876"
+        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -3163,7 +3178,8 @@
         "resolved_at": "3b39b43fa032910957ef00139ef7277b601ee3f4",
         "url": "https://github.com/Oztechan/CCC/blob/3b39b43fa032910957ef00139ef7277b601ee3f4/LICENSE",
         "local_text": "Oztechan__CCC__3b39b43fa032__LICENSE",
-        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876"
+        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -3480,7 +3496,8 @@
         "resolved_at": "2d7daa11698ef1cad20f912fb13a1e0c2fbf37bc",
         "url": "https://github.com/Oztechan/CCC/blob/2d7daa11698ef1cad20f912fb13a1e0c2fbf37bc/LICENSE",
         "local_text": "Oztechan__CCC__2d7daa11698e__LICENSE",
-        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876"
+        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -3652,7 +3669,8 @@
         "resolved_at": "0d8bee72fd6487474c3afea268db8e64df31dbe8",
         "url": "https://github.com/Oztechan/CCC/blob/0d8bee72fd6487474c3afea268db8e64df31dbe8/LICENSE",
         "local_text": "Oztechan__CCC__0d8bee72fd64__LICENSE",
-        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876"
+        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -3824,7 +3842,8 @@
         "resolved_at": "10efd901463ae5ee8c23edaea65401131fec5c75",
         "url": "https://github.com/Oztechan/CCC/blob/10efd901463ae5ee8c23edaea65401131fec5c75/LICENSE",
         "local_text": "Oztechan__CCC__10efd901463a__LICENSE",
-        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876"
+        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -4038,7 +4057,8 @@
         "resolved_at": "9a3bc56dcafaa640d24c158dff3f3879535af95b",
         "url": "https://github.com/Oztechan/CCC/blob/9a3bc56dcafaa640d24c158dff3f3879535af95b/LICENSE",
         "local_text": "Oztechan__CCC__9a3bc56dcafa__LICENSE",
-        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876"
+        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -4221,7 +4241,8 @@
         "resolved_at": "c881f57d3ad55a1b7b0de959e56a48e604cbca38",
         "url": "https://github.com/Oztechan/CCC/blob/c881f57d3ad55a1b7b0de959e56a48e604cbca38/LICENSE",
         "local_text": "Oztechan__CCC__c881f57d3ad5__LICENSE",
-        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876"
+        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -5360,7 +5381,8 @@
         "resolved_at": "0e88e7c799554c4b0bb52768c250d345defa2830",
         "url": "https://github.com/Oztechan/CCC/blob/0e88e7c799554c4b0bb52768c250d345defa2830/LICENSE",
         "local_text": "Oztechan__CCC__0e88e7c79955__LICENSE",
-        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876"
+        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -5526,7 +5548,8 @@
         "resolved_at": "dc51682c2b4c656c9afc814da4a0596997071b20",
         "url": "https://github.com/Oztechan/CCC/blob/dc51682c2b4c656c9afc814da4a0596997071b20/LICENSE",
         "local_text": "Oztechan__CCC__dc51682c2b4c__LICENSE",
-        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876"
+        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -5729,7 +5752,8 @@
         "resolved_at": "a425252e20599c6f73659f260945c8020cd6b435",
         "url": "https://github.com/Oztechan/CCC/blob/a425252e20599c6f73659f260945c8020cd6b435/LICENSE",
         "local_text": "Oztechan__CCC__a425252e2059__LICENSE",
-        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876"
+        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -5895,7 +5919,8 @@
         "resolved_at": "3f9187ca99e5d25c5168680f000af1f28e586721",
         "url": "https://github.com/Oztechan/CCC/blob/3f9187ca99e5d25c5168680f000af1f28e586721/LICENSE",
         "local_text": "Oztechan__CCC__3f9187ca99e5__LICENSE",
-        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876"
+        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -6073,7 +6098,8 @@
         "resolved_at": "e9d460a896368e094781d2572eb45e07c1c78ecc",
         "url": "https://github.com/Oztechan/CCC/blob/e9d460a896368e094781d2572eb45e07c1c78ecc/LICENSE",
         "local_text": "Oztechan__CCC__e9d460a89636__LICENSE",
-        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876"
+        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -6257,7 +6283,8 @@
         "resolved_at": "660dd4d39259139bb5a267c4f7991e4ceec3aa19",
         "url": "https://github.com/Oztechan/CCC/blob/660dd4d39259139bb5a267c4f7991e4ceec3aa19/LICENSE",
         "local_text": "Oztechan__CCC__660dd4d39259__LICENSE",
-        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876"
+        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -6394,7 +6421,8 @@
         "resolved_at": "623908389b8dac3b583665cbb127dd848fd479c8",
         "url": "https://github.com/Oztechan/CCC/blob/623908389b8dac3b583665cbb127dd848fd479c8/LICENSE",
         "local_text": "Oztechan__CCC__623908389b8d__LICENSE",
-        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876"
+        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -6685,7 +6713,8 @@
         "resolved_at": "1c7ab84326aa14beb05f30aa414c1746a96314c2",
         "url": "https://github.com/Oztechan/CCC/blob/1c7ab84326aa14beb05f30aa414c1746a96314c2/LICENSE",
         "local_text": "Oztechan__CCC__1c7ab84326aa__LICENSE",
-        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876"
+        "local_text_sha256": "e2d461c543816af301875fc218b3bd665170c7a0ea0af245d3a779e7475a6876",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -6825,7 +6854,8 @@
         "resolved_at": "9fb44e103be705e0342cad212ad3ba62d7d962ee",
         "url": "https://github.com/alorma/Compose-Settings/blob/9fb44e103be705e0342cad212ad3ba62d7d962ee/LICENSE",
         "local_text": "alorma__Compose-Settings__9fb44e103be7__LICENSE",
-        "local_text_sha256": "9e6819350907d4fcd319d99e1e82819788706647b6b882f926681eef5ea63d0d"
+        "local_text_sha256": "9e6819350907d4fcd319d99e1e82819788706647b6b882f926681eef5ea63d0d",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -6966,7 +6996,8 @@
         "resolved_at": "27cb7aef59d20375fa681e1b37b9b930b3abb676",
         "url": "https://github.com/alorma/Compose-Settings/blob/27cb7aef59d20375fa681e1b37b9b930b3abb676/LICENSE",
         "local_text": "alorma__Compose-Settings__27cb7aef59d2__LICENSE",
-        "local_text_sha256": "9e6819350907d4fcd319d99e1e82819788706647b6b882f926681eef5ea63d0d"
+        "local_text_sha256": "9e6819350907d4fcd319d99e1e82819788706647b6b882f926681eef5ea63d0d",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -7088,7 +7119,8 @@
         "resolved_at": "02729dcda31259452d2398f2a4ac79469f931c87",
         "url": "https://github.com/dokar3/sheets/blob/02729dcda31259452d2398f2a4ac79469f931c87/LICENSE.txt",
         "local_text": "dokar3__sheets__02729dcda312__LICENSE.txt",
-        "local_text_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        "local_text_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -7277,7 +7309,8 @@
         "resolved_at": "c5ec7f339a3fe0bbb242d8587317906b221fe3b3",
         "url": "https://github.com/jordond/MaterialKolor/blob/c5ec7f339a3fe0bbb242d8587317906b221fe3b3/LICENSE",
         "local_text": "jordond__MaterialKolor__c5ec7f339a3f__LICENSE",
-        "local_text_sha256": "11ff253f3d4a7acb505d91841d8a86c3ad098d705cc90a0af50108f991a87395"
+        "local_text_sha256": "11ff253f3d4a7acb505d91841d8a86c3ad098d705cc90a0af50108f991a87395",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -7458,7 +7491,8 @@
         "resolved_at": "6cef81539f6eb0d66f743babd6adc8e62a1170fb",
         "url": "https://github.com/jordond/MaterialKolor/blob/6cef81539f6eb0d66f743babd6adc8e62a1170fb/LICENSE",
         "local_text": "jordond__MaterialKolor__6cef81539f6e__LICENSE",
-        "local_text_sha256": "11ff253f3d4a7acb505d91841d8a86c3ad098d705cc90a0af50108f991a87395"
+        "local_text_sha256": "11ff253f3d4a7acb505d91841d8a86c3ad098d705cc90a0af50108f991a87395",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -7617,7 +7651,8 @@
         "resolved_at": "119f20a81d49945e1f40b1794d1e3a5f8b64840d",
         "url": "https://github.com/jordond/MaterialKolor/blob/119f20a81d49945e1f40b1794d1e3a5f8b64840d/LICENSE",
         "local_text": "jordond__MaterialKolor__119f20a81d49__LICENSE",
-        "local_text_sha256": "11ff253f3d4a7acb505d91841d8a86c3ad098d705cc90a0af50108f991a87395"
+        "local_text_sha256": "11ff253f3d4a7acb505d91841d8a86c3ad098d705cc90a0af50108f991a87395",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -7758,7 +7793,8 @@
         "resolved_at": "8941dd3e5b1f95a6aaa088dce8d7ad22e5f89258",
         "url": "https://github.com/jordond/MaterialKolor/blob/8941dd3e5b1f95a6aaa088dce8d7ad22e5f89258/LICENSE",
         "local_text": "jordond__MaterialKolor__8941dd3e5b1f__LICENSE",
-        "local_text_sha256": "11ff253f3d4a7acb505d91841d8a86c3ad098d705cc90a0af50108f991a87395"
+        "local_text_sha256": "11ff253f3d4a7acb505d91841d8a86c3ad098d705cc90a0af50108f991a87395",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -7903,7 +7939,8 @@
         "resolved_at": "77d00d2710260aab0b37244455dea30c25cfe15d",
         "url": "https://github.com/joreilly/Confetti/blob/77d00d2710260aab0b37244455dea30c25cfe15d/LICENSE",
         "local_text": "joreilly__Confetti__77d00d271026__LICENSE",
-        "local_text_sha256": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac"
+        "local_text_sha256": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -8141,7 +8178,8 @@
         "resolved_at": "a766935e8446f4ae75f6c133de2026fc00de6486",
         "url": "https://github.com/maplibre/maplibre-compose/blob/a766935e8446f4ae75f6c133de2026fc00de6486/LICENSE",
         "local_text": "maplibre__maplibre-compose__a766935e8446__LICENSE",
-        "local_text_sha256": "da90527705e69ff478e12335fea885af162f267bbfb5a265174608ed7840e377"
+        "local_text_sha256": "da90527705e69ff478e12335fea885af162f267bbfb5a265174608ed7840e377",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -8286,7 +8324,8 @@
         "resolved_at": "a4148c952d74222ad9b17a50ce0dc4361a7de447",
         "url": "https://github.com/meshtastic/Meshtastic-Android/blob/a4148c952d74222ad9b17a50ce0dc4361a7de447/LICENSE",
         "local_text": "meshtastic__Meshtastic-Android__a4148c952d74__LICENSE",
-        "local_text_sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227"
+        "local_text_sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -8448,7 +8487,8 @@
         "resolved_at": "fe5d7d6b92ae185fad5b4df9587a18c756512684",
         "url": "https://github.com/meshtastic/Meshtastic-Android/blob/fe5d7d6b92ae185fad5b4df9587a18c756512684/LICENSE",
         "local_text": "meshtastic__Meshtastic-Android__fe5d7d6b92ae__LICENSE",
-        "local_text_sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227"
+        "local_text_sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -8677,7 +8717,8 @@
         "resolved_at": "f5eb3387bb2fb03c0e442c608f4887be446a981b",
         "url": "https://github.com/meshtastic/Meshtastic-Android/blob/f5eb3387bb2fb03c0e442c608f4887be446a981b/LICENSE",
         "local_text": "meshtastic__Meshtastic-Android__f5eb3387bb2f__LICENSE",
-        "local_text_sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227"
+        "local_text_sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -8851,7 +8892,8 @@
         "resolved_at": "f22e5a70d95acd7198b608dbb9faaf7f63775be5",
         "url": "https://github.com/meshtastic/Meshtastic-Android/blob/f22e5a70d95acd7198b608dbb9faaf7f63775be5/LICENSE",
         "local_text": "meshtastic__Meshtastic-Android__f22e5a70d95a__LICENSE",
-        "local_text_sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227"
+        "local_text_sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -9026,7 +9068,8 @@
         "resolved_at": "e48c394fd2229f0d0ba4172786aa2644b79ee0be",
         "url": "https://github.com/meshtastic/Meshtastic-Android/blob/e48c394fd2229f0d0ba4172786aa2644b79ee0be/LICENSE",
         "local_text": "meshtastic__Meshtastic-Android__e48c394fd222__LICENSE",
-        "local_text_sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227"
+        "local_text_sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -9204,7 +9247,8 @@
         "resolved_at": "bcff2ad9abdc0007246f932b1d2003d437250182",
         "url": "https://github.com/meshtastic/Meshtastic-Android/blob/bcff2ad9abdc0007246f932b1d2003d437250182/LICENSE",
         "local_text": "meshtastic__Meshtastic-Android__bcff2ad9abdc__LICENSE",
-        "local_text_sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227"
+        "local_text_sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -9374,7 +9418,8 @@
         "resolved_at": "ea47e01c87e033a432484ce4fed6826208882d74",
         "url": "https://github.com/meshtastic/Meshtastic-Android/blob/ea47e01c87e033a432484ce4fed6826208882d74/LICENSE",
         "local_text": "meshtastic__Meshtastic-Android__ea47e01c87e0__LICENSE",
-        "local_text_sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227"
+        "local_text_sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -9549,7 +9594,8 @@
         "resolved_at": "a23b557544b7b800aeea1001bd0b83bc8a9c8e36",
         "url": "https://github.com/meshtastic/Meshtastic-Android/blob/a23b557544b7b800aeea1001bd0b83bc8a9c8e36/LICENSE",
         "local_text": "meshtastic__Meshtastic-Android__a23b557544b7__LICENSE",
-        "local_text_sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227"
+        "local_text_sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -9765,7 +9811,8 @@
         "resolved_at": "3e86c377b2006c599b0b2bf424efee8916816681",
         "url": "https://github.com/meshtastic/Meshtastic-Android/blob/3e86c377b2006c599b0b2bf424efee8916816681/LICENSE",
         "local_text": "meshtastic__Meshtastic-Android__3e86c377b200__LICENSE",
-        "local_text_sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227"
+        "local_text_sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -9934,7 +9981,8 @@
         "resolved_at": "d197955d5e6b27d8cf14d3479c04a0bd4b1fa5bd",
         "url": "https://github.com/mikepenz/AboutLibraries/blob/d197955d5e6b27d8cf14d3479c04a0bd4b1fa5bd/LICENSE",
         "local_text": "mikepenz__AboutLibraries__d197955d5e6b__LICENSE",
-        "local_text_sha256": "ad64d8723778a45ae0ebb5f42ca9da27d3d0b1be13d722b722e01c7526cc959e"
+        "local_text_sha256": "ad64d8723778a45ae0ebb5f42ca9da27d3d0b1be13d722b722e01c7526cc959e",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -10108,7 +10156,8 @@
         "resolved_at": "be2f1b45fcd9fd216b5df4186fe9abc3c15bbdbc",
         "url": "https://github.com/msasikanth/twine/blob/be2f1b45fcd9fd216b5df4186fe9abc3c15bbdbc/LICENSE.txt",
         "local_text": "msasikanth__twine__be2f1b45fcd9__LICENSE.txt",
-        "local_text_sha256": "f9a85c61ba4fe8bacc300053b3384b5fc7d9f585a08dc7b9a465b7c0716c4f50"
+        "local_text_sha256": "f9a85c61ba4fe8bacc300053b3384b5fc7d9f585a08dc7b9a465b7c0716c4f50",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -10276,7 +10325,8 @@
         "resolved_at": "f2c067fcdcb8db3bb7e0bb58689eeed5f09ecc60",
         "url": "https://github.com/msasikanth/twine/blob/f2c067fcdcb8db3bb7e0bb58689eeed5f09ecc60/LICENSE.txt",
         "local_text": "msasikanth__twine__f2c067fcdcb8__LICENSE.txt",
-        "local_text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        "local_text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -10426,7 +10476,8 @@
         "resolved_at": "a8d7aa8ede59f2833e13bc728c1d230cc7e60e8b",
         "url": "https://github.com/msasikanth/twine/blob/a8d7aa8ede59f2833e13bc728c1d230cc7e60e8b/LICENSE.txt",
         "local_text": "msasikanth__twine__a8d7aa8ede59__LICENSE.txt",
-        "local_text_sha256": "f9a85c61ba4fe8bacc300053b3384b5fc7d9f585a08dc7b9a465b7c0716c4f50"
+        "local_text_sha256": "f9a85c61ba4fe8bacc300053b3384b5fc7d9f585a08dc7b9a465b7c0716c4f50",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -10596,7 +10647,8 @@
         "resolved_at": "71969dc0beb8d9ccb7fda4cb38d9a0a49efdd7a6",
         "url": "https://github.com/phansier/Coffeegram/blob/71969dc0beb8d9ccb7fda4cb38d9a0a49efdd7a6/LICENSE",
         "local_text": "phansier__Coffeegram__71969dc0beb8__LICENSE",
-        "local_text_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        "local_text_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -10737,7 +10789,8 @@
         "resolved_at": "e4ff68fd216dc840221631660a05f50cb68ca0b0",
         "url": "https://github.com/phansier/Coffeegram/blob/e4ff68fd216dc840221631660a05f50cb68ca0b0/LICENSE",
         "local_text": "phansier__Coffeegram__e4ff68fd216d__LICENSE",
-        "local_text_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        "local_text_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -10915,7 +10968,8 @@
         "resolved_at": "412f8261eeb1b81ca40142d4453d1e904eddecf1",
         "url": "https://github.com/phansier/Coffeegram/blob/412f8261eeb1b81ca40142d4453d1e904eddecf1/LICENSE",
         "local_text": "phansier__Coffeegram__412f8261eeb1__LICENSE",
-        "local_text_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        "local_text_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -11099,7 +11153,8 @@
         "resolved_at": "515336202090c548759e293ce80ab7fbb33e9603",
         "url": "https://github.com/phansier/Coffeegram/blob/515336202090c548759e293ce80ab7fbb33e9603/LICENSE",
         "local_text": "phansier__Coffeegram__515336202090__LICENSE",
-        "local_text_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        "local_text_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -11283,7 +11338,8 @@
         "resolved_at": "3edf61e757b2d1a41a33a3113a2e04777cead009",
         "url": "https://github.com/phansier/Coffeegram/blob/3edf61e757b2d1a41a33a3113a2e04777cead009/LICENSE",
         "local_text": "phansier__Coffeegram__3edf61e757b2__LICENSE",
-        "local_text_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        "local_text_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -11459,7 +11515,8 @@
         "resolved_at": "f0c788f057d52b87d41b69fa1e7d0861fec57fe2",
         "url": "https://github.com/phansier/Coffeegram/blob/f0c788f057d52b87d41b69fa1e7d0861fec57fe2/LICENSE",
         "local_text": "phansier__Coffeegram__f0c788f057d5__LICENSE",
-        "local_text_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        "local_text_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "names_a_holder": false
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -11702,7 +11759,8 @@
         "resolved_at": "9eb6d6ccb2e7762bc59204b320edc92493b39e4e",
         "url": "https://github.com/prof18/RSS-Parser/blob/9eb6d6ccb2e7762bc59204b320edc92493b39e4e/LICENSE",
         "local_text": "prof18__RSS-Parser__9eb6d6ccb2e7__LICENSE",
-        "local_text_sha256": "cb8768b9b61118bb32f78d7025e503c26f573237f794c53c92bcf72a7312da2c"
+        "local_text_sha256": "cb8768b9b61118bb32f78d7025e503c26f573237f794c53c92bcf72a7312da2c",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -11847,7 +11905,8 @@
         "resolved_at": "b2cff5c89a74533d67d97efa21fe81c3ffa662db",
         "url": "https://github.com/prof18/RSS-Parser/blob/b2cff5c89a74533d67d97efa21fe81c3ffa662db/LICENSE",
         "local_text": "prof18__RSS-Parser__b2cff5c89a74__LICENSE",
-        "local_text_sha256": "cb8768b9b61118bb32f78d7025e503c26f573237f794c53c92bcf72a7312da2c"
+        "local_text_sha256": "cb8768b9b61118bb32f78d7025e503c26f573237f794c53c92bcf72a7312da2c",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -12015,7 +12074,8 @@
         "resolved_at": "e21103a3b551dc659a34cfdb0bb2c701fd05a456",
         "url": "https://github.com/prof18/RSS-Parser/blob/e21103a3b551dc659a34cfdb0bb2c701fd05a456/LICENSE",
         "local_text": "prof18__RSS-Parser__e21103a3b551__LICENSE",
-        "local_text_sha256": "cb8768b9b61118bb32f78d7025e503c26f573237f794c53c92bcf72a7312da2c"
+        "local_text_sha256": "cb8768b9b61118bb32f78d7025e503c26f573237f794c53c92bcf72a7312da2c",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -12212,7 +12272,8 @@
         "resolved_at": "f5d3df8df8895643b55f57b2066b416c4e42fd16",
         "url": "https://github.com/prof18/RSS-Parser/blob/f5d3df8df8895643b55f57b2066b416c4e42fd16/LICENSE",
         "local_text": "prof18__RSS-Parser__f5d3df8df889__LICENSE",
-        "local_text_sha256": "cb8768b9b61118bb32f78d7025e503c26f573237f794c53c92bcf72a7312da2c"
+        "local_text_sha256": "cb8768b9b61118bb32f78d7025e503c26f573237f794c53c92bcf72a7312da2c",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -12377,7 +12438,8 @@
         "resolved_at": "61767500f70139f5e83def44c9d3bd49b247c7b5",
         "url": "https://github.com/prof18/feed-flow/blob/61767500f70139f5e83def44c9d3bd49b247c7b5/LICENSE",
         "local_text": "prof18__feed-flow__61767500f701__LICENSE",
-        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3"
+        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -12514,7 +12576,8 @@
         "resolved_at": "cdf6f7b577b068a37c5aae239ed142992e490654",
         "url": "https://github.com/prof18/feed-flow/blob/cdf6f7b577b068a37c5aae239ed142992e490654/LICENSE",
         "local_text": "prof18__feed-flow__cdf6f7b577b0__LICENSE",
-        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3"
+        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -12679,7 +12742,8 @@
         "resolved_at": "9703c6341e833e16ef2dfb893f4853073fa32834",
         "url": "https://github.com/prof18/feed-flow/blob/9703c6341e833e16ef2dfb893f4853073fa32834/LICENSE",
         "local_text": "prof18__feed-flow__9703c6341e83__LICENSE",
-        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3"
+        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -12844,7 +12908,8 @@
         "resolved_at": "61767500f70139f5e83def44c9d3bd49b247c7b5",
         "url": "https://github.com/prof18/feed-flow/blob/61767500f70139f5e83def44c9d3bd49b247c7b5/LICENSE",
         "local_text": "prof18__feed-flow__61767500f701__LICENSE",
-        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3"
+        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -13020,7 +13085,8 @@
         "resolved_at": "61767500f70139f5e83def44c9d3bd49b247c7b5",
         "url": "https://github.com/prof18/feed-flow/blob/61767500f70139f5e83def44c9d3bd49b247c7b5/LICENSE",
         "local_text": "prof18__feed-flow__61767500f701__LICENSE",
-        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3"
+        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -13157,7 +13223,8 @@
         "resolved_at": "df457eba998e6e3a720110d404893acc5149ff0e",
         "url": "https://github.com/prof18/feed-flow/blob/df457eba998e6e3a720110d404893acc5149ff0e/LICENSE",
         "local_text": "prof18__feed-flow__df457eba998e__LICENSE",
-        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3"
+        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -13365,7 +13432,8 @@
         "resolved_at": "8ac24a56bb891e6a235d236b672195852f8b1f1d",
         "url": "https://github.com/prof18/feed-flow/blob/8ac24a56bb891e6a235d236b672195852f8b1f1d/LICENSE",
         "local_text": "prof18__feed-flow__8ac24a56bb89__LICENSE",
-        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3"
+        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -13508,7 +13576,8 @@
         "resolved_at": "795f7eca185fb792d974e64c46c123eaa66c75a2",
         "url": "https://github.com/prof18/feed-flow/blob/795f7eca185fb792d974e64c46c123eaa66c75a2/LICENSE",
         "local_text": "prof18__feed-flow__795f7eca185f__LICENSE",
-        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3"
+        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -13674,7 +13743,8 @@
         "resolved_at": "37ad0f9a2b71719021abbd4e4c4a2d1abefc887b",
         "url": "https://github.com/prof18/feed-flow/blob/37ad0f9a2b71719021abbd4e4c4a2d1abefc887b/LICENSE",
         "local_text": "prof18__feed-flow__37ad0f9a2b71__LICENSE",
-        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3"
+        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -13936,7 +14006,8 @@
         "resolved_at": "37ad0f9a2b71719021abbd4e4c4a2d1abefc887b",
         "url": "https://github.com/prof18/feed-flow/blob/37ad0f9a2b71719021abbd4e4c4a2d1abefc887b/LICENSE",
         "local_text": "prof18__feed-flow__37ad0f9a2b71__LICENSE",
-        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3"
+        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -14085,7 +14156,8 @@
         "resolved_at": "6baaf487d5bbb7c1a2f938e2c82f2c9df8c5ef30",
         "url": "https://github.com/prof18/feed-flow/blob/6baaf487d5bbb7c1a2f938e2c82f2c9df8c5ef30/LICENSE",
         "local_text": "prof18__feed-flow__6baaf487d5bb__LICENSE",
-        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3"
+        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -14222,7 +14294,8 @@
         "resolved_at": "239aa75591be34980a9606eaf3595c45c51ada20",
         "url": "https://github.com/prof18/feed-flow/blob/239aa75591be34980a9606eaf3595c45c51ada20/LICENSE",
         "local_text": "prof18__feed-flow__239aa75591be__LICENSE",
-        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3"
+        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -14359,7 +14432,8 @@
         "resolved_at": "148fc913417a14003c1952e13fc6172b672a8699",
         "url": "https://github.com/prof18/feed-flow/blob/148fc913417a14003c1952e13fc6172b672a8699/LICENSE",
         "local_text": "prof18__feed-flow__148fc913417a__LICENSE",
-        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3"
+        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -14576,7 +14650,8 @@
         "resolved_at": "bb73fae5d19b685dd0d66b3aa9657a9d9d6a4450",
         "url": "https://github.com/prof18/feed-flow/blob/bb73fae5d19b685dd0d66b3aa9657a9d9d6a4450/LICENSE",
         "local_text": "prof18__feed-flow__bb73fae5d19b__LICENSE",
-        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3"
+        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -14713,7 +14788,8 @@
         "resolved_at": "c71a1b437d82f1ac66858f4769d99a5dc7d17408",
         "url": "https://github.com/prof18/feed-flow/blob/c71a1b437d82f1ac66858f4769d99a5dc7d17408/LICENSE",
         "local_text": "prof18__feed-flow__c71a1b437d82__LICENSE",
-        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3"
+        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -14850,7 +14926,8 @@
         "resolved_at": "c4d28b99dbaa7dd5f3cd257dd334ddc06f7d5cfa",
         "url": "https://github.com/prof18/feed-flow/blob/c4d28b99dbaa7dd5f3cd257dd334ddc06f7d5cfa/LICENSE",
         "local_text": "prof18__feed-flow__c4d28b99dbaa__LICENSE",
-        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3"
+        "local_text_sha256": "907d2c5b5f2df503ea7bf63f602ac49d07110f4876e4d3a76d355e53c11babb3",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -15025,7 +15102,8 @@
         "resolved_at": "d9ab8d2706c048d6b3761b8a695d16cf85751e75",
         "url": "https://github.com/qdsfdhvh/compose-imageloader/blob/d9ab8d2706c048d6b3761b8a695d16cf85751e75/LICENSE",
         "local_text": "qdsfdhvh__compose-imageloader__d9ab8d2706c0__LICENSE",
-        "local_text_sha256": "e3b160ea3356571f628bd50509e28c25016c20c5fcaf6784c5d77bbb35a4a422"
+        "local_text_sha256": "e3b160ea3356571f628bd50509e28c25016c20c5fcaf6784c5d77bbb35a4a422",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -15196,7 +15274,8 @@
         "resolved_at": "c401dd43022f787b71472b974c016ac8ad631865",
         "url": "https://github.com/snappdevelopment/JsonTree/blob/c401dd43022f787b71472b974c016ac8ad631865/LICENSE",
         "local_text": "snappdevelopment__JsonTree__c401dd43022f__LICENSE",
-        "local_text_sha256": "8b5d80711f93526a998f67565d38e7cf97665571a7a1678398761daaa0a8d06b"
+        "local_text_sha256": "8b5d80711f93526a998f67565d38e7cf97665571a7a1678398761daaa0a8d06b",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -15378,7 +15457,8 @@
         "resolved_at": "7398f4e5f60726e67c88d6dfaf8b1ca5dffe89f6",
         "url": "https://github.com/supabase-community/supabase-kt/blob/7398f4e5f60726e67c88d6dfaf8b1ca5dffe89f6/LICENSE",
         "local_text": "supabase-community__supabase-kt__7398f4e5f607__LICENSE",
-        "local_text_sha256": "4dfb4f182a112df5d56baad22240a06a12e4b6c0b6852c9a3814ff4f65a82912"
+        "local_text_sha256": "4dfb4f182a112df5d56baad22240a06a12e4b6c0b6852c9a3814ff4f65a82912",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -15518,7 +15598,8 @@
         "resolved_at": "20df7a46cef69e632bdaa4a9dd999f2a12887a27",
         "url": "https://github.com/supabase-community/supabase-kt/blob/20df7a46cef69e632bdaa4a9dd999f2a12887a27/LICENSE",
         "local_text": "supabase-community__supabase-kt__20df7a46cef6__LICENSE",
-        "local_text_sha256": "528e8a34cbde9b1e0bcd0189419d35e04bb22d7b513c9686b804ff1aa27f4a7a"
+        "local_text_sha256": "528e8a34cbde9b1e0bcd0189419d35e04bb22d7b513c9686b804ff1aa27f4a7a",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -15665,7 +15746,8 @@
         "resolved_at": "e3698a529cf0f926105f89b02f9e1ac466e67f83",
         "url": "https://github.com/svenjacobs/reveal/blob/e3698a529cf0f926105f89b02f9e1ac466e67f83/LICENSE",
         "local_text": "svenjacobs__reveal__e3698a529cf0__LICENSE",
-        "local_text_sha256": "8a1909d05b6fa0f462496642a6cb3ae5f6bcdaaa13371027daf2bbb036bd6d9e"
+        "local_text_sha256": "8a1909d05b6fa0f462496642a6cb3ae5f6bcdaaa13371027daf2bbb036bd6d9e",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -15812,7 +15894,8 @@
         "resolved_at": "84145496a40262ce215afc4f2e1b6dbec4a35e10",
         "url": "https://github.com/svenjacobs/reveal/blob/84145496a40262ce215afc4f2e1b6dbec4a35e10/LICENSE",
         "local_text": "svenjacobs__reveal__84145496a402__LICENSE",
-        "local_text_sha256": "8a1909d05b6fa0f462496642a6cb3ae5f6bcdaaa13371027daf2bbb036bd6d9e"
+        "local_text_sha256": "8a1909d05b6fa0f462496642a6cb3ae5f6bcdaaa13371027daf2bbb036bd6d9e",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -16141,7 +16224,8 @@
         "resolved_at": "65b3da871e48eff7e8b8a70260e104925fbf5085",
         "url": "https://github.com/svenjacobs/reveal/blob/65b3da871e48eff7e8b8a70260e104925fbf5085/LICENSE",
         "local_text": "svenjacobs__reveal__65b3da871e48__LICENSE",
-        "local_text_sha256": "8a1909d05b6fa0f462496642a6cb3ae5f6bcdaaa13371027daf2bbb036bd6d9e"
+        "local_text_sha256": "8a1909d05b6fa0f462496642a6cb3ae5f6bcdaaa13371027daf2bbb036bd6d9e",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -16323,7 +16407,8 @@
         "resolved_at": "a51e68b034c5164f965ecd64255ea7e8f14379bc",
         "url": "https://github.com/svenjacobs/reveal/blob/a51e68b034c5164f965ecd64255ea7e8f14379bc/LICENSE",
         "local_text": "svenjacobs__reveal__a51e68b034c5__LICENSE",
-        "local_text_sha256": "8a1909d05b6fa0f462496642a6cb3ae5f6bcdaaa13371027daf2bbb036bd6d9e"
+        "local_text_sha256": "8a1909d05b6fa0f462496642a6cb3ae5f6bcdaaa13371027daf2bbb036bd6d9e",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -16549,7 +16634,8 @@
         "resolved_at": "36166c1af451135c6c76a8aa4f83be45589d41a4",
         "url": "https://github.com/svenjacobs/reveal/blob/36166c1af451135c6c76a8aa4f83be45589d41a4/LICENSE",
         "local_text": "svenjacobs__reveal__36166c1af451__LICENSE",
-        "local_text_sha256": "8a1909d05b6fa0f462496642a6cb3ae5f6bcdaaa13371027daf2bbb036bd6d9e"
+        "local_text_sha256": "8a1909d05b6fa0f462496642a6cb3ae5f6bcdaaa13371027daf2bbb036bd6d9e",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -16725,7 +16811,8 @@
         "resolved_at": "2c3783fa0b6da242501fc5cab325bc3668180c0f",
         "url": "https://github.com/svenjacobs/reveal/blob/2c3783fa0b6da242501fc5cab325bc3668180c0f/LICENSE",
         "local_text": "svenjacobs__reveal__2c3783fa0b6d__LICENSE",
-        "local_text_sha256": "8a1909d05b6fa0f462496642a6cb3ae5f6bcdaaa13371027daf2bbb036bd6d9e"
+        "local_text_sha256": "8a1909d05b6fa0f462496642a6cb3ae5f6bcdaaa13371027daf2bbb036bd6d9e",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -16867,7 +16954,8 @@
         "resolved_at": "3eb22e6bf487e347fd49d2d46ec9736bdc8b895b",
         "url": "https://github.com/svenjacobs/reveal/blob/3eb22e6bf487e347fd49d2d46ec9736bdc8b895b/LICENSE",
         "local_text": "svenjacobs__reveal__3eb22e6bf487__LICENSE",
-        "local_text_sha256": "8a1909d05b6fa0f462496642a6cb3ae5f6bcdaaa13371027daf2bbb036bd6d9e"
+        "local_text_sha256": "8a1909d05b6fa0f462496642a6cb3ae5f6bcdaaa13371027daf2bbb036bd6d9e",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -17037,7 +17125,8 @@
         "resolved_at": "98ec8e93ffca6278039761cb291576f682ee320f",
         "url": "https://github.com/touchlab/KaMPKit/blob/98ec8e93ffca6278039761cb291576f682ee320f/LICENSE.txt",
         "local_text": "touchlab__KaMPKit__98ec8e93ffca__LICENSE.txt",
-        "local_text_sha256": "e6c0bc94759316111741e8cd7bb9c60c58b1a971034c579ee6500c788f547515"
+        "local_text_sha256": "e6c0bc94759316111741e8cd7bb9c60c58b1a971034c579ee6500c788f547515",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -17172,7 +17261,8 @@
         "resolved_at": "e5dfe437d26016871305a04be93c0a0d6223014d",
         "url": "https://github.com/usuiat/Zoomable/blob/e5dfe437d26016871305a04be93c0a0d6223014d/LICENSE",
         "local_text": "usuiat__Zoomable__e5dfe437d260__LICENSE",
-        "local_text_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+        "local_text_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -17313,7 +17403,8 @@
         "resolved_at": "0ef1d3a4c36e8dd11291d867e92e4422c2d70f36",
         "url": "https://github.com/usuiat/Zoomable/blob/0ef1d3a4c36e8dd11291d867e92e4422c2d70f36/LICENSE",
         "local_text": "usuiat__Zoomable__0ef1d3a4c36e__LICENSE",
-        "local_text_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+        "local_text_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -17506,7 +17597,8 @@
         "resolved_at": "8432e1f4bf1708ea067e9bafd5b04e5892108323",
         "url": "https://github.com/usuiat/Zoomable/blob/8432e1f4bf1708ea067e9bafd5b04e5892108323/LICENSE",
         "local_text": "usuiat__Zoomable__8432e1f4bf17__LICENSE",
-        "local_text_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+        "local_text_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -17669,7 +17761,8 @@
         "resolved_at": "e3b1e9a04f4bc59698b54b8f8303e27a8f3d10cd",
         "url": "https://github.com/usuiat/Zoomable/blob/e3b1e9a04f4bc59698b54b8f8303e27a8f3d10cd/LICENSE",
         "local_text": "usuiat__Zoomable__e3b1e9a04f4b__LICENSE",
-        "local_text_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+        "local_text_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false
@@ -17838,7 +17931,8 @@
         "resolved_at": "542ed4b9517292c52d174e90fe6d9cf0702130ea",
         "url": "https://github.com/usuiat/Zoomable/blob/542ed4b9517292c52d174e90fe6d9cf0702130ea/LICENSE",
         "local_text": "usuiat__Zoomable__542ed4b95172__LICENSE",
-        "local_text_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+        "local_text_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+        "names_a_holder": true
       },
       "experimental_only": true,
       "maintainer_reviewed": false

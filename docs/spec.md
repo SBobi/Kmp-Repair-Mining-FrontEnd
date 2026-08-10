@@ -32,9 +32,9 @@ existe, aquí no se inventa.
 Backlog completo. Cada una dice de qué archivo sale el dato y qué pasa cuando ese dato
 falta — en el dataset entregado los 94 casos traen `dependency_change` por construcción
 y `bot_pr`/`dependency_diff`/`human_fix` son 94/94, así que "falta" solo aplica si alguien
-borra o sustituye `gold_manifest.enriched.json`.
+borra o sustituye `public_manifest_v1.json`.
 
-**Panel general** (`gold_manifest.enriched.json`, agregado en cliente)
+**Panel general** (`public_manifest_v1.json`, agregado en cliente)
 
 - **HU1.** Como lector quiero ver, al entrar, cuántos gold hay y cómo se reparten por
   familia rota, para entender el corpus antes de ver un caso suelto. → `android` 43,
@@ -45,7 +45,7 @@ borra o sustituye `gold_manifest.enriched.json`.
 - **HU3.** Como lector quiero click­ear un segmento del panel (una familia, un repo) y que
   filtre la lista de abajo, para no repetir la selección en dos controles distintos.
 
-**Índice filtrable** (`gold_manifest.enriched.json`)
+**Índice filtrable** (`public_manifest_v1.json`)
 
 - **HU4.** Como lector quiero filtrar por repo, familia rota, target roto, tipo de update
   y JDK, combinando varios a la vez (OR dentro de un filtro, AND entre filtros), para
@@ -72,7 +72,7 @@ borra o sustituye `gold_manifest.enriched.json`.
   saber qué cambió aunque el título no haya parseado. Mediana: 1 archivo tocado (típicamente
   `gradle-wrapper.properties` o un catálogo de versiones); 3 en el caso más grande.
 
-**Ficha de caso — matriz antes/después** (`gold_manifest.enriched.json`)
+**Ficha de caso — matriz antes/después** (`public_manifest_v1.json`)
 
 - **HU9.** Como lector quiero una rejilla target×stage donde base es siempre 100% verde
   (0/94 excepciones — TODOS los targets disponibles del repo se prueban, y TODOS deben

@@ -1,10 +1,11 @@
-// Mirrors data/gold_manifest.enriched.json — see docs/data-contract.md for the source
+// Mirrors data/public_manifest_v1.json — see docs/data-contract.md for the source
 // of every field. Written by hand: the union types here (UpdateKind, ProbeStatus) are
 // exactly the values the dataset can hold, which a generated type wouldn't state.
 //
-// Nothing here is produced by this repo. The file is written by `corpus-mining enrich`
-// in ../Kmp-Repair-Mining; these types are this app's reading of a contract it does not
-// own, which is why they are asserted at exactly one boundary (`data.ts`).
+// Nothing here is produced by this repo. The file is written by `corpus-mining publish`
+// in ../Kmp-Repair-Mining, derived from the frozen corpus after its minimisation boundary;
+// these types are this app's reading of a contract it does not own, which is why they are
+// asserted at exactly one boundary (`data.ts`).
 
 export type UpdateKind = "direct" | "plugin-toolchain" | "platform-integration" | "fallback";
 type ProbeStage = "base" | "updated";
@@ -51,10 +52,13 @@ interface HumanFixCommit {
   // repo's docs/ethics.md — `author_kind` is the only distinction the analysis ever used.
   author_kind: "human" | "bot" | "harness";
   authored_at: string;
-  // `message` is gone. 149 messages, 5,586 bytes written by identifiable people, and an
-  // audit found solution-indicating terms in 115 of them — third-party prose and a hint at
-  // the answer at the same time. The SHA above still resolves the message on the public host
-  // for anyone auditing, so nothing reproducible is lost.
+  // `message` is gone. 149 messages, 5,586 bytes written by identifiable people, and a
+  // reproducible sweep (`scripts/sweep_repair_messages.py`) names the repair strategy in 52
+  // of them — third-party prose and a hint at the answer at the same time. The figure was
+  // 115 here until 2026-08: measured once by hand with a word list nobody recorded, and
+  // reaching it needs "update" and "bump", which describe the bot's change rather than the
+  // repair. The SHA above still resolves the message on the public host for anyone
+  // auditing, so nothing reproducible is lost.
 }
 
 interface HumanFix {
@@ -108,7 +112,7 @@ export interface GoldCase {
   human_fix: HumanFix | null;
   // Computed and reviewed by `corpus-mining enrich`, never here — the frontend only
   // reads this, it doesn't decide what counts as a dependency bump. Always non-null in
-  // data/gold_manifest.enriched.json: the second review's first rule drops any case this
+  // the published manifest: the second review's first rule drops any case this
   // comes back null for (2/132 were — Copilot coding-agent PRs, gold by the mining
   // study's tier-1 gates but not a version bump at all).
   dependency_change: DependencyChange | null;
@@ -133,6 +137,13 @@ export interface GoldCase {
     // keeps its own copy of the package, and a copy left behind is precisely how this
     // viewer served withdrawn fields for months.
     local_text_sha256: string | null;
+    // Whether the licence text at that commit names a copyright holder at all. This page
+    // used to say copyright remained with `repo.owner`, which is a provenance fact worn as
+    // a title claim: a GitHub account can host code whose rightsholders are other people.
+    // In 6 of the 19 repositories the licence names nobody, because the FSF and the ASF
+    // ship their licences with the copyright line as a template and those projects never
+    // filled it in. Measured by the licence auditor per case; never inferred here.
+    names_a_holder: boolean;
   };
   // Machine-readable counterpart of the banner the UI shows (audit A18). A consumer
   // scripting against this file must reach the same conclusion as someone reading the page:

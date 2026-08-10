@@ -8,7 +8,7 @@ que normalmente se añadiría", y cada una lleva su condición de reversión.
 ## Estructura real
 
 ```
-data/gold_manifest.enriched.json   el dataset, generado por `corpus-mining enrich`
+data/public_manifest_v1.json       el dataset, derivado del corpus por `corpus-mining publish`
 docs/                              estos documentos
 src/
   main.tsx                  entrada, monta <App/>
@@ -52,7 +52,7 @@ reglas corrían en la vista.
 → `data.ts` ya no filtra nada: `cases` es el array del archivo tal cual.
 
 **Los datos se importan, no se piden.**
-`data.ts` hace `import manifestJson from '../data/gold_manifest.enriched.json'` con
+`data.ts` hace `import manifestJson from '../data/public_manifest_v1.json'` con
 `resolveJsonModule`. Sin `fetch`, y por tanto sin estado de carga, sin estado de error,
 sin spinner y sin race condition: tres ramas de UI que no hay que escribir ni probar. El
 coste es que actualizar el corpus exige rebuild — aceptable para un dataset congelado por
@@ -174,7 +174,7 @@ Regenerar el dataset no es un comando de este repo (ver [data-contract.md](data-
 
 ```bash
 cd ../Kmp-Repair-Mining && corpus-mining --db data/exploration.db enrich
-cp ../Kmp-Repair-Mining/data/gold_manifest.enriched.json data/
+cp ../Kmp-Repair-Mining/exports/public_manifest_v1.json data/
 ```
 
 ## Despliegue
